@@ -1,49 +1,116 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+@theme {
+  /* ── Colores de marca ── */
+  --color-tinta:        #17233C;
+  --color-tinta-suave:  #4A5670;
+  --color-papel:        #F4F6FA;
+  --color-superficie:   #FFFFFF;
+  --color-sello:        #3B35C4;
+  --color-maiz:         #F2B705;
+  --color-borde:        #7C879E;
+  --color-listo:        #0F7A4D;
+  --color-aviso:        #9A4D07;
+  --color-atraso:       #B42318;
+
+  /* ── Cocina (modo oscuro) ── */
+  --color-cocina-fondo:   #10192C;
+  --color-cocina-tarjeta: #1B2742;
+  --color-cocina-texto:   #F4F6FA;
+  --color-cocina-suave:   #B7C1D6;
+  --color-cocina-listo:   #5BD6A0;
+  --color-cocina-aviso:   #FFC24B;
+  --color-cocina-atraso:  #FF8A80;
+
+  /* ── Tipografía ── */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body:    var(--font-atkinson), system-ui, sans-serif;
+
+  /* ── Escala tipográfica ── */
+  --text-xs:   0.8125rem; --text-xs--line-height:   1.4;
+  --text-sm:   0.9375rem; --text-sm--line-height:   1.4;
+  --text-base: 1.0625rem; --text-base--line-height: 1.5;
+  --text-lg:   1.25rem;   --text-lg--line-height:   1.4;
+  --text-xl:   1.5rem;    --text-xl--line-height:   1.3;
+  --text-2xl:  2rem;      --text-2xl--line-height:  1.2;
+  --text-3xl:  2.75rem;   --text-3xl--line-height:  1.1;
+
+  /* ── Espacio (rejilla de 4 px) ── */
+  --spacing: 0.25rem;
+
+  /* ── Radios ── */
+  --radius-control: 10px;
+  --radius-hoja:    20px;
+  --radius-comanda: 4px;
+  --radius-pill:    9999px;
+
+  /* ── Sombras (solo elementos flotantes) ── */
+  --shadow-flotante: 0 4px 16px 0 rgb(23 35 60 / 0.12), 0 1px 4px 0 rgb(23 35 60 / 0.08);
+  --shadow-hoja:     0 -4px 24px 0 rgb(23 35 60 / 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
+  font-family: var(--font-body);
+  background-color: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
 }
 
 body {
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Nunca menos de 16px en campos (evita zoom en iOS) */
+input, select, textarea {
+  font-size: max(1rem, 16px);
+  font-family: var(--font-body);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Foco visible consistente */
+:focus-visible {
+  outline: 2px solid var(--color-sello);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Números tabulares en precios y códigos */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Línea de perforación — usada en <Comanda> */
+.perforation {
+  position: relative;
+  height: 0;
+  margin: 0 -1.25rem;
+  border-top: 1.5px dashed var(--color-borde);
+  overflow: visible;
+}
+.perforation::before,
+.perforation::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--color-papel);
+  border: 1.5px solid var(--color-borde);
+}
+.perforation::before { left:  -8px; }
+.perforation::after  { right: -8px; }
+
+/* Hoja inferior (dialog nativo) */
+dialog::backdrop {
+  background: rgb(23 35 60 / 0.4);
+  backdrop-filter: blur(2px);
 }

@@ -1,0 +1,134 @@
+{
+  "local": {
+    "slug": "brasa-andina",
+    "nombre": "Brasa Andina",
+    "color_primario": "#A8261B",
+    "color_acento": "#F2B705",
+    "modo_cobro": "paga_antes",
+    "iva_bps": 1500,
+    "mesas": 12
+  },
+  "categorias": [
+    {
+      "nombre": "Hamburguesas",
+      "orden": 1,
+      "productos": [
+        {
+          "nombre": "Clásica",
+          "descripcion": "Carne de res, lechuga, tomate, cebolla y salsa de la casa",
+          "precio_centavos": 450,
+          "etiquetas": [],
+          "mas_pedido": true,
+          "modificadores": [
+            {
+              "nombre": "Término de la carne",
+              "min": 1, "max": 1, "obligatorio": true,
+              "opciones": [
+                { "nombre": "Término medio", "extra_centavos": 0 },
+                { "nombre": "Tres cuartos", "extra_centavos": 0 },
+                { "nombre": "Bien cocido", "extra_centavos": 0 }
+              ]
+            },
+            {
+              "nombre": "Extras",
+              "min": 0, "max": 2, "obligatorio": false,
+              "opciones": [
+                { "nombre": "Extra queso", "extra_centavos": 75 },
+                { "nombre": "Extra tocino", "extra_centavos": 100 }
+              ]
+            },
+            {
+              "nombre": "Sin ingredientes",
+              "min": 0, "max": 2, "obligatorio": false,
+              "opciones": [
+                { "nombre": "Sin cebolla", "extra_centavos": 0 },
+                { "nombre": "Sin tomate", "extra_centavos": 0 }
+              ]
+            },
+            {
+              "nombre": "Salsas",
+              "min": 0, "max": 2, "obligatorio": false,
+              "opciones": [
+                { "nombre": "BBQ", "extra_centavos": 0 },
+                { "nombre": "Mayonesa", "extra_centavos": 0 },
+                { "nombre": "Ají", "extra_centavos": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Doble queso",
+          "descripcion": "Doble carne, doble queso cheddar",
+          "precio_centavos": 625,
+          "etiquetas": [],
+          "mas_pedido": true
+        },
+        {
+          "nombre": "Andina con queso fresco",
+          "descripcion": "Carne de res, queso fresco serrano, aguacate y ají criollo",
+          "precio_centavos": 575,
+          "etiquetas": [],
+          "mas_pedido": true
+        },
+        {
+          "nombre": "De lenteja",
+          "descripcion": "Medallón de lenteja, lechuga, tomate y salsa de tahini",
+          "precio_centavos": 475,
+          "etiquetas": ["vegetariano"],
+          "disponible": false
+        }
+      ]
+    },
+    {
+      "nombre": "Parrilla",
+      "orden": 2,
+      "productos": [
+        {
+          "nombre": "Costillas BBQ",
+          "descripcion": "Costillas de cerdo ahumadas 8 h con salsa BBQ de la casa",
+          "precio_centavos": 890,
+          "etiquetas": []
+        },
+        {
+          "nombre": "Pollo a la brasa",
+          "descripcion": "Medio pollo marinado en especias andinas, con papas y ensalada",
+          "precio_centavos": 650,
+          "etiquetas": []
+        },
+        {
+          "nombre": "Parrillada para dos",
+          "descripcion": "Costilla, pollo, chorizo, papas fritas y yuca",
+          "precio_centavos": 1750,
+          "etiquetas": []
+        }
+      ]
+    },
+    {
+      "nombre": "Acompañantes",
+      "orden": 3,
+      "productos": [
+        { "nombre": "Papas fritas", "precio_centavos": 175, "etiquetas": ["vegetariano"] },
+        { "nombre": "Yuca frita", "precio_centavos": 200, "etiquetas": ["vegetariano"] },
+        { "nombre": "Ensalada", "precio_centavos": 225, "etiquetas": ["vegetariano"] }
+      ]
+    },
+    {
+      "nombre": "Bebidas",
+      "orden": 4,
+      "productos": [
+        { "nombre": "Limonada", "precio_centavos": 175, "etiquetas": ["vegetariano"], "mas_pedido": true },
+        { "nombre": "Jugo de mora", "precio_centavos": 200, "etiquetas": ["vegetariano"] },
+        { "nombre": "Gaseosa", "precio_centavos": 125, "etiquetas": [] },
+        { "nombre": "Agua", "precio_centavos": 90, "etiquetas": [] }
+      ]
+    },
+    {
+      "nombre": "Postres",
+      "orden": 5,
+      "productos": [
+        { "nombre": "Helado de paila", "precio_centavos": 225, "etiquetas": ["vegetariano"] },
+        { "nombre": "Tres leches", "precio_centavos": 275, "etiquetas": ["vegetariano"] }
+      ]
+    }
+  ]
+}

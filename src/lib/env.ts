@@ -1,0 +1,23 @@
+import { z } from 'zod'
+
+const schema = z.object({
+  NEXT_PUBLIC_SUPABASE_URL: z.string().url(),
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
+  SUPABASE_SECRET_KEY: z.string().min(1),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1),
+  TURNSTILE_SECRET_KEY: z.string().min(1),
+  DEMO_ACCESS_CODE: z.string().min(4),
+  DEMO_STAFF_PASSWORD: z.string().min(8),
+  CRON_SECRET: z.string().min(16),
+})
+
+export const env = schema.parse({
+  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+  TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
+  DEMO_ACCESS_CODE: process.env.DEMO_ACCESS_CODE,
+  DEMO_STAFF_PASSWORD: process.env.DEMO_STAFF_PASSWORD,
+  CRON_SECRET: process.env.CRON_SECRET,
+})

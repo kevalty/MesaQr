@@ -1,0 +1,23 @@
+# env — nunca subir
+.env
+.env.local
+.env.*.local
+
+# deps
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+pnpm-debug.log*
+
+# test
+playwright-report/
+test-results/
+coverage/

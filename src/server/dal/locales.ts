@@ -90,6 +90,16 @@ export async function getMiMembership(): Promise<{ localId: string; rol: Miembro
   return { localId: data.local_id, rol: data.rol }
 }
 
+export async function getMisMemberships(): Promise<{ localId: string; rol: MiembroRow['rol'] }[]> {
+  const supabase = await crearClienteServidor()
+  const { data } = await supabase
+    .from('miembros')
+    .select('local_id, rol')
+    .returns<Pick<MiembroRow, 'local_id' | 'rol'>[]>()
+  if (!data) return []
+  return data.map(m => ({ localId: m.local_id, rol: m.rol }))
+}
+
 export async function getRolMiembro(localId: string): Promise<MiembroRow['rol'] | null> {
   const supabase = await crearClienteServidor()
   const { data } = await supabase

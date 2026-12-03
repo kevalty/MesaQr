@@ -43,7 +43,7 @@ export function PanelCocina({ localId, localNombre }: PanelCocinaProps) {
             </span>
           )}
           <span className="text-cocina-suave">
-            {pedidos.length} en curso
+            {enProceso.length} en curso
           </span>
           <button
             onClick={async () => { await getClienteNavegador().auth.signOut(); window.location.href = '/login' }}

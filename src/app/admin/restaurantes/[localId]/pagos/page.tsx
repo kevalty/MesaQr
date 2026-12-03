@@ -49,11 +49,11 @@ export default async function PagosPage({ params }: { params: Promise<{ localId:
             defaultValue={local.ivaBps} className={input} />
         </Field>
 
-        <Field label="Tope consumidor final (centavos · 500000 = $5.000)">
+        <Field label="Tope consumidor final (centavos)">
           <input name="tope_consumidor_final" type="number" required min={0}
-            defaultValue={local.topeConsumidorFinal} className={input} />
+            defaultValue={local.topeConsumidorFinal < 10000 ? 500000 : local.topeConsumidorFinal} className={input} />
           <p className="text-xs text-admin-suave mt-1">
-            Monto máximo sin datos de factura. Ecuador: $5.000 (500000 centavos).
+            Monto máximo sin datos de factura. Ecuador: $5.000 = 500000 centavos.
           </p>
         </Field>
 

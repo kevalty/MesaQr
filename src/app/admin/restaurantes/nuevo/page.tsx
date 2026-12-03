@@ -34,7 +34,7 @@ export default function NuevoRestaurantePage() {
           <input name="nombre" required placeholder="El Hornero" className={input} />
         </Field>
         <Field label="Slug (URL)">
-          <input name="slug" required placeholder="el-hornero" pattern="[a-z0-9-]+" className={input} />
+          <input name="slug" required placeholder="el-hornero" pattern="[a-z0-9\-]+" className={input} />
           <p className="text-xs text-admin-suave mt-1">Solo minúsculas, números y guiones</p>
         </Field>
         <div className="grid grid-cols-2 gap-4">

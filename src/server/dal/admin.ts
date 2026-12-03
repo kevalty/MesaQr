@@ -74,9 +74,10 @@ export async function getLocalesAdmin(): Promise<LocalAdmin[]> {
     modo_cobro, iva_bps, tope_consumidor_final, abierto, es_demo, whatsapp_numero,
     metodos_pago, sellos_meta, premio_descripcion,
     numero_cuenta, nombre_cuenta, banco, creado_en
-  `).order('creado_en', { ascending: false }) as { data: any[] | null, error: unknown }
+  `).order('creado_en', { ascending: false }) as { data: any[] | null, error: unknown }  // eslint-disable-line @typescript-eslint/no-explicit-any
   if (error || !data) return []
-  return data.map(r => ({
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return data.map((r: any) => ({
     id: r.id, slug: r.slug, nombre: r.nombre,
     colorPrimario: r.color_primario, colorAcento: r.color_acento,
     logoUrl: r.logo_url, portadaUrl: r.portada_url,
@@ -103,7 +104,7 @@ export async function getLocalAdminPorId(id: string): Promise<LocalAdmin | null>
     modo_cobro, iva_bps, tope_consumidor_final, abierto, es_demo, whatsapp_numero,
     metodos_pago, sellos_meta, premio_descripcion,
     numero_cuenta, nombre_cuenta, banco, creado_en
-  `).eq('id', id).single() as { data: any | null, error: unknown }
+  `).eq('id', id).single() as { data: any | null, error: unknown }  // eslint-disable-line @typescript-eslint/no-explicit-any
   if (error || !data) return null
   return {
     id: data.id, slug: data.slug, nombre: data.nombre,
@@ -157,9 +158,11 @@ export async function getMesasAdmin(localId: string): Promise<MesaAdmin[]> {
     .select('id, numero, tipo, url_token, activa, creado_en')
     .eq('local_id', localId)
     .order('tipo')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .order('numero') as { data: any[] | null, error: unknown }
   if (error || !data) return []
-  return data.map(m => ({
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return data.map((m: any) => ({
     id: m.id, numero: m.numero as number,
     tipo: (m.tipo as 'mesa' | 'mostrador') ?? 'mesa',
     urlToken:  (m.url_token as string|null) ?? null,
@@ -179,7 +182,6 @@ export async function getMiembrosAdmin(localId: string): Promise<MiembroAdmin[]>
   if (error || !data) return []
 
   // Obtener emails de auth.users vía service role
-  const userIds = data.map(m => m.user_id)
   const { data: { users } } = await service.auth.admin.listUsers()
   const userMap = new Map(users.map(u => [u.id, { email: u.email ?? null, nombre: u.user_metadata?.nombre as string | null ?? null }]))
 
@@ -211,15 +213,19 @@ export async function getMenuAdmin(localId: string): Promise<CategoriaAdmin[]> {
 
   if (error || !data) return []
 
-  return (data as any[]).map(cat => ({
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return (data as any[]).map((cat: any) => ({
     id: cat.id, nombre: cat.nombre, orden: cat.orden,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     productos: (cat.productos as any[]).sort((a: any, b: any) => a.orden - b.orden).map((p: any) => ({
       id: p.id, nombre: p.nombre, descripcion: p.descripcion,
       precioCentavos: p.precio_centavos, fotoUrl: p.foto_url,
       disponible: p.disponible, masPedido: p.mas_pedido, orden: p.orden,
       etiquetas: p.etiquetas ?? [],
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       grupos: (p.grupos_modificadores as any[]).map((g: any) => ({
         id: g.id, nombre: g.nombre, min: g.min, max: g.max, obligatorio: g.obligatorio,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         modificadores: (g.modificadores as any[]).map((m: any) => ({
           id: m.id, nombre: m.nombre, extraCentavos: m.extra_centavos, disponible: m.disponible,
         })),

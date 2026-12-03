@@ -17,11 +17,15 @@ import type { EstadoPedido, EstadoPago } from '@/components/comanda'
 interface EstadoPedidoClienteProps {
   pedidoId: string
   mesaNumero: number
+  mesaTipo: 'mesa' | 'mostrador'
   localId: string | null
   sesionId: string | null
   pagoIdInicial?: string
   necesitaFactura?: boolean
   whatsappNumero?: string | null
+  banco?: string | null
+  numeroCuenta?: string | null
+  nombreCuenta?: string | null
   onNuevoPedido: () => void
 }
 
@@ -35,8 +39,9 @@ const mensajeEstado: Record<EstadoPedido, string> = {
 }
 
 export function EstadoPedidoCliente({
-  pedidoId, mesaNumero, localId, sesionId,
+  pedidoId, mesaNumero, mesaTipo, localId, sesionId,
   pagoIdInicial, necesitaFactura, whatsappNumero,
+  banco, numeroCuenta, nombreCuenta,
   onNuevoPedido,
 }: EstadoPedidoClienteProps) {
   const { pedido, cargando } = usePedidoRealtime(pedidoId)
@@ -142,7 +147,7 @@ export function EstadoPedidoCliente({
 
       <Comanda
         codigo={pedido.codigoCorto}
-        mesa={`Mesa ${mesaNumero}`}
+        mesa={mesaTipo === 'mostrador' ? 'Mostrador · Para llevar' : `Mesa ${mesaNumero}`}
         estadoPedido={pedido.estadoPedido as EstadoPedido}
         estadoPago={pedido.estadoPago as EstadoPago}
         items={pedido.items.map(i => ({
@@ -197,8 +202,8 @@ export function EstadoPedidoCliente({
         <TarjetaSellos localId={localId} />
       )}
 
-      {/* Avisos de mesa */}
-      {!terminado && sesionId && localId && (
+      {/* Avisos de mesa — solo para mesas, no mostrador */}
+      {!terminado && sesionId && localId && mesaTipo === 'mesa' && (
         <div className="flex gap-3">
           <Button
             variante="secondary"
@@ -238,6 +243,9 @@ export function EstadoPedidoCliente({
           codigoCorto={pedido.codigoCorto}
           totalCentavos={pedido.totalCentavos}
           whatsappNumero={whatsappNumero}
+          banco={banco}
+          numeroCuenta={numeroCuenta}
+          nombreCuenta={nombreCuenta}
         />
       )}
     </div>

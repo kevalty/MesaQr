@@ -26,6 +26,9 @@ export default async function PaginaEstado({ params, searchParams }: Props) {
       pagoIdInicial={pagoId}
       necesitaFactura={!!factura}
       whatsappNumero={local.whatsappNumero}
+      banco={local.banco}
+      numeroCuenta={local.numeroCuenta}
+      nombreCuenta={local.nombreCuenta}
     />
   )
 }

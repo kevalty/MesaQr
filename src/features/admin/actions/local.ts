@@ -39,7 +39,7 @@ export async function updateLocalConfig(localId: string, formData: FormData) {
     nombre:          (formData.get('nombre')          as string).trim(),
     color_primario:  (formData.get('color_primario')  as string),
     color_acento:    (formData.get('color_acento')    as string),
-    whatsapp_numero: (formData.get('whatsapp_numero') as string).trim() || null,
+    whatsapp_numero: (formData.get('whatsapp_numero') as string).replace(/[^0-9]/g, '') || null,
     abierto:         formData.get('abierto') === 'on',
     es_demo:         formData.get('es_demo') === 'on',
   }).eq('id', localId)
@@ -59,7 +59,7 @@ export async function updatePagosConfig(localId: string, formData: FormData) {
     modo_cobro:     (formData.get('modo_cobro') as string) || 'paga_antes',
     metodos_pago:   metodos,
     iva_bps:        parseInt(formData.get('iva_bps') as string || '1500'),
-    tope_consumidor_final: parseInt(formData.get('tope_consumidor_final') as string || '5000'),
+    tope_consumidor_final: parseInt(formData.get('tope_consumidor_final') as string || '500000'),
     numero_cuenta:  (formData.get('numero_cuenta') as string).trim() || null,
     nombre_cuenta:  (formData.get('nombre_cuenta') as string).trim() || null,
     banco:          (formData.get('banco')          as string).trim() || null,

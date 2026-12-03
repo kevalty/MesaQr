@@ -58,7 +58,7 @@ export async function crearProducto(localId: string, categoriaId: string, formDa
     categoria_id: categoriaId,
     nombre,
     descripcion:    (formData.get('descripcion') as string).trim() || null,
-    precio_centavos: parseInt(formData.get('precio_centavos') as string || '0'),
+    precio_centavos: Math.round(parseFloat(formData.get('precio_centavos') as string || '0') * 100),
     disponible:     formData.get('disponible') !== 'off',
     mas_pedido:     formData.get('mas_pedido') === 'on',
     orden,
@@ -74,7 +74,7 @@ export async function updateProducto(productoId: string, localId: string, formDa
   const { error } = await service.from('productos').update({
     nombre:          (formData.get('nombre') as string).trim(),
     descripcion:     (formData.get('descripcion') as string).trim() || null,
-    precio_centavos:  parseInt(formData.get('precio_centavos') as string || '0'),
+    precio_centavos: Math.round(parseFloat(formData.get('precio_centavos') as string || '0') * 100),
     disponible:      formData.get('disponible') !== 'off',
     mas_pedido:      formData.get('mas_pedido') === 'on',
   }).eq('id', productoId)

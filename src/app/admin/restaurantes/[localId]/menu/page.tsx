@@ -89,7 +89,7 @@ export default async function MenuPage({ params }: { params: Promise<{ localId: 
                   <form action={act(updateProducto.bind(null, prod.id, localId))} className="space-y-2">
                     <div className="grid grid-cols-2 gap-2">
                       <input name="nombre" required defaultValue={prod.nombre} placeholder="Nombre" className={`${input} text-xs py-1.5`} />
-                      <input name="precio_centavos" type="number" required min={0} defaultValue={prod.precioCentavos} placeholder="Precio (centavos)" className={`${input} text-xs py-1.5`} />
+                      <input name="precio_centavos" type="number" required min={0} step="0.01" defaultValue={(prod.precioCentavos / 100).toFixed(2)} placeholder="Precio ($)" className={`${input} text-xs py-1.5`} />
                     </div>
                     <input name="descripcion" defaultValue={prod.descripcion ?? ''} placeholder="Descripción (opcional)" className={`${input} w-full text-xs py-1.5`} />
                     <label className="flex items-center gap-1.5 text-xs text-admin-suave cursor-pointer">

@@ -1,10 +1,13 @@
+import { connection } from 'next/server'
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { Plus, Circle } from 'lucide-react'
 import { getLocalesAdmin, getSuperAdmins } from '@/server/dal/admin'
 import { addSuperAdmin, removeSuperAdmin } from '@/features/admin/actions/local'
 import { act } from '@/features/admin/lib/act'
 
-export default async function RestaurantesPage() {
+async function RestaurantesContent() {
+  await connection()
   const [locales, superAdmins] = await Promise.all([getLocalesAdmin(), getSuperAdmins()])
 
   async function agregarForm(formData: FormData) {
@@ -15,7 +18,6 @@ export default async function RestaurantesPage() {
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-10">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold font-display text-admin-texto">Restaurantes</h1>
@@ -29,7 +31,6 @@ export default async function RestaurantesPage() {
         </Link>
       </div>
 
-      {/* Grid de locales */}
       {locales.length === 0 ? (
         <div className="text-center py-16 text-admin-suave text-sm">
           No hay restaurantes. Crea el primero.
@@ -42,7 +43,6 @@ export default async function RestaurantesPage() {
               href={`/admin/restaurantes/${local.id}`}
               className="group bg-admin-tarjeta border border-white/8 rounded-xl overflow-hidden hover:border-admin-morado/40 transition-colors"
             >
-              {/* Portada o color strip */}
               <div
                 className="h-20 relative"
                 style={{ background: local.portadaUrl ? undefined : local.colorPrimario }}
@@ -79,10 +79,8 @@ export default async function RestaurantesPage() {
         </div>
       )}
 
-      {/* Super admins */}
       <section className="border-t border-white/8 pt-8">
         <h2 className="text-lg font-semibold text-admin-texto mb-4">Super admins</h2>
-
         <ul className="space-y-2 mb-4">
           {superAdmins.map(sa => (
             <li key={sa.userId} className="flex items-center justify-between bg-admin-tarjeta border border-white/8 rounded-lg px-4 py-3">
@@ -95,7 +93,6 @@ export default async function RestaurantesPage() {
             </li>
           ))}
         </ul>
-
         <form action={agregarForm} className="flex gap-3">
           <input
             type="text"
@@ -112,5 +109,13 @@ export default async function RestaurantesPage() {
         </form>
       </section>
     </div>
+  )
+}
+
+export default function RestaurantesPage() {
+  return (
+    <Suspense>
+      <RestaurantesContent />
+    </Suspense>
   )
 }

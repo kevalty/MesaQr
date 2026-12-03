@@ -16,19 +16,15 @@ interface SubirComprobanteProps {
   codigoCorto: string
   totalCentavos: number
   whatsappNumero?: string | null
-}
-
-// Datos bancarios ficticios de demo
-const BANCO_DEMO = {
-  nombre: 'Banco Demo S.A.',
-  cuenta: '2200123456789',
-  tipo: 'Cuenta Corriente',
-  titular: 'Restaurante Brasa Andina',
+  banco?: string | null
+  numeroCuenta?: string | null
+  nombreCuenta?: string | null
 }
 
 export function SubirComprobante({
   abierta, onCerrar, onSubido,
   pedidoId, localId, pagoId, codigoCorto, totalCentavos, whatsappNumero,
+  banco, numeroCuenta, nombreCuenta,
 }: SubirComprobanteProps) {
   const inputRef   = useRef<HTMLInputElement>(null)
   const [preview,   setPreview]      = useState<string | null>(null)
@@ -73,7 +69,7 @@ export function SubirComprobante({
   }
 
   function handleCopiar() {
-    navigator.clipboard.writeText(BANCO_DEMO.cuenta).then(() => {
+    navigator.clipboard.writeText(numeroCuenta ?? '').then(() => {
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
     })
@@ -106,18 +102,26 @@ export function SubirComprobante({
       {/* Datos bancarios */}
       <div className="bg-superficie rounded-control p-4 mb-5 space-y-1 border border-borde/50">
         <p className="text-xs text-tinta-suave font-medium uppercase tracking-wide">Transferir a</p>
-        <p className="font-semibold text-tinta">{BANCO_DEMO.nombre}</p>
-        <p className="text-sm text-tinta-suave">{BANCO_DEMO.tipo}</p>
-        <div className="flex items-center justify-between pt-1">
-          <p className="tabular font-mono text-lg font-bold text-tinta">{BANCO_DEMO.cuenta}</p>
-          <button
-            onClick={handleCopiar}
-            className="text-xs text-sello font-medium px-2 py-1 rounded border border-sello/30 hover:bg-sello/5"
-          >
-            {copiado ? '¡Copiado!' : 'Copiar'}
-          </button>
-        </div>
-        <p className="text-xs text-tinta-suave">Titular: {BANCO_DEMO.titular}</p>
+        {banco ? (
+          <p className="font-semibold text-tinta">{banco}</p>
+        ) : null}
+        {numeroCuenta ? (
+          <div className="flex items-center justify-between pt-1">
+            <p className="tabular font-mono text-lg font-bold text-tinta">{numeroCuenta}</p>
+            <button
+              onClick={handleCopiar}
+              className="text-xs text-sello font-medium px-2 py-1 rounded border border-sello/30 hover:bg-sello/5"
+            >
+              {copiado ? '¡Copiado!' : 'Copiar'}
+            </button>
+          </div>
+        ) : null}
+        {nombreCuenta ? (
+          <p className="text-xs text-tinta-suave">Titular: {nombreCuenta}</p>
+        ) : null}
+        {!banco && !numeroCuenta && (
+          <p className="text-sm text-tinta-suave">Consulta los datos bancarios con el restaurante.</p>
+        )}
         <p className="tabular font-semibold text-tinta pt-1">
           Monto: {centavosADisplay(totalCentavos)}
         </p>

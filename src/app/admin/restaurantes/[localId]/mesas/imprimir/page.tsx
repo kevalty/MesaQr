@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getMesasAdmin, getLocalAdminPorId } from '@/server/dal/admin'
 import { MesaQR } from '@/features/admin/components/MesaQR'
-import { AutoPrint } from './AutoPrint'
+import { AutoPrint, PrintButton } from './AutoPrint'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? ''
 
@@ -28,12 +28,7 @@ export default async function ImprimirPage({ params }: { params: Promise<{ local
       <div className="p-4 print:p-0">
         <div className="mb-4 flex items-center gap-4 print:hidden">
           <h1 className="text-xl font-bold text-admin-texto">{local.nombre} — QRs para imprimir</h1>
-          <button
-            onClick={() => window.print()}
-            className="px-4 py-2 bg-admin-morado text-white text-sm rounded-lg"
-          >
-            Imprimir
-          </button>
+          <PrintButton className="px-4 py-2 bg-admin-morado text-white text-sm rounded-lg" />
         </div>
         <div
           id="qr-print-grid"

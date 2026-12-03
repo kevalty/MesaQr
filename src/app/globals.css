@@ -47,13 +47,27 @@
   /* ── Sombras (solo elementos flotantes) ── */
   --shadow-flotante: 0 4px 16px 0 rgb(23 35 60 / 0.12), 0 1px 4px 0 rgb(23 35 60 / 0.08);
   --shadow-hoja:     0 -4px 24px 0 rgb(23 35 60 / 0.12);
+
+  /* ── Admin panel (modo oscuro + morado) ── */
+  --color-admin-fondo:   #0B0D14;
+  --color-admin-sidebar: #0F1118;
+  --color-admin-tarjeta: #161922;
+  --color-admin-morado:  #7C3AED;
+  --color-admin-morado-claro: #A78BFA;
+  --color-admin-texto:   #F1F5F9;
+  --color-admin-suave:   #94A3B8;
+  --color-admin-verde:   #10B981;
+  --color-admin-rojo:    #EF4444;
+  --color-admin-amarillo: #F59E0B;
 }
 
 /* ── Base ── */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {

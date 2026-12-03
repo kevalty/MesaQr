@@ -23,7 +23,7 @@ const baseClases = [
 ].join(' ')
 
 const variantes: Record<Variante, string> = {
-  primary:     'bg-sello text-white hover:bg-[#2e29a3] active:bg-[#2520 8c] rounded-control min-h-11',
+  primary:     'bg-sello text-white hover:bg-[#2e29a3] active:bg-[#25208c] rounded-control min-h-11',
   secondary:   'bg-superficie text-tinta border border-borde hover:bg-papel active:bg-papel/80 rounded-control min-h-11',
   destructive: 'bg-atraso text-white hover:bg-[#951e14] active:bg-[#7a1810] rounded-control min-h-11',
   ghost:       'text-sello hover:bg-sello/8 active:bg-sello/12 rounded-control min-h-11',

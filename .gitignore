@@ -21,3 +21,11 @@ pnpm-debug.log*
 playwright-report/
 test-results/
 coverage/
+
+# scripts con credenciales demo
+scripts/crear_usuarios_demo.sql
+
+# generados / temporales
+tsconfig.tsbuildinfo
+brag-output/
+CLAUDE*.md

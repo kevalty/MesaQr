@@ -1,8 +1,10 @@
 import { createServerClient } from '@supabase/ssr'
+import { connection } from 'next/server'
 import { cookies } from 'next/headers'
 import type { Database } from './types'
 
 export async function crearClienteServidor() {
+  await connection()
   const cookieStore = await cookies()
 
   return createServerClient<Database>(

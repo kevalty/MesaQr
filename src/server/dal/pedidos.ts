@@ -7,7 +7,9 @@ interface PedidoItemRaw {
 }
 interface PedidoRaw {
   id: string; codigo_corto: string; estado_pedido: string; estado_pago: string
-  total_centavos: number; creado_en: string; pedido_items: PedidoItemRaw[]
+  total_centavos: number; creado_en: string; confirmado_en: string | null
+  pedido_items: PedidoItemRaw[]
+  sesiones_mesa: { mesas: { numero: number; tipo: string } | null } | null
 }
 
 export interface ItemPedidoDTO {
@@ -15,18 +17,27 @@ export interface ItemPedidoDTO {
   cantidad: number; modificadores: string[]; nota: string | null
 }
 export interface PedidoDTO {
-  id: string; codigoCorto: string; estadoPedido: string; estadoPago: string
-  totalCentavos: number; creadoEn: string; items: ItemPedidoDTO[]
+  id: string; codigoCorto: string
+  estadoPedido: 'enviado'|'confirmado'|'en_preparacion'|'listo'|'entregado'|'anulado'
+  estadoPago: 'pendiente'|'en_revision'|'pagado'|'rechazado'
+  totalCentavos: number; creadoEn: string; confirmadoEn?: string
+  items: ItemPedidoDTO[]
+  mesaNumero?: number
+  mesaTipo?: 'mesa' | 'mostrador'
 }
 
 function mapearPedido(p: PedidoRaw): PedidoDTO {
+  const mesa = p.sesiones_mesa?.mesas
   return {
     id:            p.id,
     codigoCorto:   p.codigo_corto,
-    estadoPedido:  p.estado_pedido,
-    estadoPago:    p.estado_pago,
+    estadoPedido:  p.estado_pedido as PedidoDTO['estadoPedido'],
+    estadoPago:    p.estado_pago   as PedidoDTO['estadoPago'],
     totalCentavos: p.total_centavos,
     creadoEn:      p.creado_en,
+    confirmadoEn:  p.confirmado_en ?? undefined,
+    mesaNumero:    mesa?.numero ?? undefined,
+    mesaTipo:      mesa ? (mesa.tipo as 'mesa' | 'mostrador') : undefined,
     items: p.pedido_items.map(i => ({
       id:             i.id,
       nombre:         i.nombre_snapshot,
@@ -39,8 +50,9 @@ function mapearPedido(p: PedidoRaw): PedidoDTO {
 }
 
 const SELECT_PEDIDO = `
-  id, codigo_corto, estado_pedido, estado_pago, total_centavos, creado_en,
-  pedido_items ( id, nombre_snapshot, precio_snapshot, cantidad, modificadores_json, nota )
+  id, codigo_corto, estado_pedido, estado_pago, total_centavos, creado_en, confirmado_en,
+  pedido_items ( id, nombre_snapshot, precio_snapshot, cantidad, modificadores_json, nota ),
+  sesiones_mesa ( mesas ( numero, tipo ) )
 `
 
 export async function getPedidosSesion(sesionId: string): Promise<PedidoDTO[]> {
@@ -52,7 +64,6 @@ export async function getPedidosSesion(sesionId: string): Promise<PedidoDTO[]> {
     .neq('estado_pedido', 'anulado')
     .order('creado_en', { ascending: false })
     .returns<PedidoRaw[]>()
-
   if (error || !data) return []
   return data.map(mapearPedido)
 }
@@ -66,7 +77,6 @@ export async function getPedidosLocalActivos(localId: string): Promise<PedidoDTO
     .in('estado_pedido', ['enviado', 'confirmado', 'en_preparacion', 'listo'])
     .order('creado_en', { ascending: true })
     .returns<PedidoRaw[]>()
-
   if (error || !data) return []
   return data.map(mapearPedido)
 }

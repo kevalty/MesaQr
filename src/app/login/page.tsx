@@ -21,7 +21,7 @@ export default function PaginaLogin() {
         const supabase = getClienteNavegador()
         const { error: err } = await supabase.auth.signInWithPassword({ email, password })
         if (err) { setError(err.message); return }
-        router.push('/caja')
+        router.push('/admin')
         router.refresh()
       } catch (e) {
         setError(String(e))

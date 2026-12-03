@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 
 async function AuthGuard({ children }: { children: ReactNode }) {
   await connection()
-  if (!(await esSuperAdmin())) redirect('/login')
+  if (!(await esSuperAdmin())) redirect('/caja')
   return <>{children}</>
 }
 

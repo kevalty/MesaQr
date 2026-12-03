@@ -17,11 +17,15 @@ export default function PaginaLogin() {
     e.preventDefault()
     setError('')
     startTransition(async () => {
-      const supabase = getClienteNavegador()
-      const { error: err } = await supabase.auth.signInWithPassword({ email, password })
-      if (err) { setError('Correo o contraseña incorrectos'); return }
-      router.push('/caja')
-      router.refresh()
+      try {
+        const supabase = getClienteNavegador()
+        const { error: err } = await supabase.auth.signInWithPassword({ email, password })
+        if (err) { setError(err.message); return }
+        router.push('/caja')
+        router.refresh()
+      } catch (e) {
+        setError(String(e))
+      }
     })
   }
 
